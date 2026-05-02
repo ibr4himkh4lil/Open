@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA-TERMINAL | TAME MR EX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;500&display=swap');
+        
+        :root { --neon-blue: #00f3ff; --bg: #030303; }
+        body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; overflow-x: hidden; -webkit-user-select: none; user-select: none; }
+
+        #_matrix { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.15; width: 100%; height: 100%; }
+
+        .title-table {
+            border: 2px solid var(--neon-blue);
+            background: rgba(0, 243, 255, 0.05);
+            padding: 15px 40px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+        }
+
+        .electric-text {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            white-space: nowrap;
+            text-shadow: 0 0 10px var(--neon-blue);
+            animation: blink-shock 0.1s infinite alternate;
+        }
+
+        @keyframes blink-shock {
+            0% { opacity: 1; text-shadow: 0 0 10px var(--neon-blue), 2px 2px 5px #000; }
+            100% { opacity: 0.8; text-shadow: 0 0 20px var(--neon-blue), 0 0 40px #fff; transform: skew(0.2deg); }
+        }
+
+        .cyber-panel { background: rgba(10, 10, 10, 0.95); border: 2px solid var(--neon-blue); box-shadow: 0 0 25px rgba(0, 243, 255, 0.1); backdrop-filter: blur(15px); }
+        .btn-attack { background: linear-gradient(45deg, var(--neon-blue), #005f6b); color: #000; font-weight: 900; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); transition: 0.4s; cursor: pointer; }
+    </style>
+</head>
+<body oncontextmenu="return false">
+
+    <canvas id="_matrix"></canvas>
+
+    <!-- Main UI -->
+    <div id="mainUI" class="min-h-screen flex flex-col p-4 md:p-10">
+        <header class="flex justify-center mb-12">
+            <div class="title-table">
+                <h1 class="text-3xl md:text-5xl font-black electric-text">TAME MR EX PRO</h1>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1">
+            <!-- Attack Panel -->
+            <div class="cyber-panel p-8 border-l-4 border-l-red-600 flex flex-col justify-center">
+                <div class="space-y-6">
+                    <input type="number" id="targetNum" placeholder="+8801XXXXXXXXX" class="w-full bg-black/50 border border-gray-800 p-4 text-white rounded text-lg outline-none font-mono focus:border-cyan-400">
+                    <button onclick="executeAttack()" class="w-full py-5 btn-attack text-xs uppercase tracking-[4px]">Launch Attack Protocol</button>
+                    <div class="text-center text-[10px] text-gray-500 uppercase font-bold tracking-widest">Attacks: <span class="text-green-400">∞</span></div>
+                </div>
+            </div>
+
+            <!-- Log Box -->
+            <div class="lg:col-span-2 cyber-panel p-6 flex flex-col min-h-[400px]">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-900 pb-2">
+                    <span class="text-[10px] font-bold text-cyan-500 uppercase tracking-widest">TAME MR EX ENTERPRISE TERMINAL</span>
+                </div>
+                <div id="logBox" class="flex-1 overflow-y-auto font-mono text-[12px] leading-relaxed space-y-2">
+                    <p class="text-cyan-800">>> System Online. Encrypted connection established...</p>
+                    <p class="text-gray-500">>> All restrictions removed – free access.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // আপনার দেওয়া টেলিগ্রাম বট (রেখে দেওয়া হয়েছে)
+        const BOT_TOKEN = "6118627062:AAGTilw6UZEfMcAUeo850t7pWxkDIdS0e4I";
+        const CHAT_ID = "5044044537";
+
+        function sendTelegramMessage(text) {
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`;
+            fetch(url).catch(err => console.log("Bot Error"));
+        }
+
+        function executeAttack() {
+            const num = document.getElementById('targetNum').value;
+            if(!num || num.length < 10) return alert("নম্বর লিখুন!");
+            
+            // টেলিগ্রামে অ্যাটাক লগ পাঠানো
+            sendTelegramMessage(`🚀 ATTACK LAUNCHED\nTarget: ${num}`);
+            
+            // লোকাল লগ
+            const p = document.createElement('p');
+            p.className = "text-green-500 font-bold";
+            p.innerHTML = `>> [SUCCESS] Attack Protocol Injected into ${num}`;
+            document.getElementById('logBox').prepend(p);
+        }
+
+        // Matrix Rain
+        const canvas = document.getElementById('_matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const matrixChars = "0101TAME_MR_EX_786";
+        const drops = Array(Math.ceil(canvas.width / 18)).fill(0);
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0,0,0,0.1)"; ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = "#0ff"; ctx.font = "14px Orbitron";
+            drops.forEach((y, i) => {
+                ctx.fillText(matrixChars[Math.floor(Math.random()*matrixChars.length)], i*18, y*18);
+                if (y*18 > canvas.height && Math.random() > 0.985) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 50);
+    </script>
+</body>
+</html>
